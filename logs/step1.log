@@ -1,0 +1,373 @@
+$ Rscript code/01_create_adni1_phenotype_file.R 
+── Attaching core tidyverse packages ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: Hmisc
+
+Attaching package: ‘Hmisc’
+
+The following objects are masked from ‘package:dplyr’:
+
+    src, summarize
+
+The following objects are masked from ‘package:base’:
+
+    format.pval, units
+
+=== Data loaded ===
+adnimerge dimensions: 15510 115 
+gdscale dimensions: 11410 29 
+
+Genetic data (fam file) loaded
+Number of individuals with genetic data: 637 
+
+=== Joining datasets ===
+After joining adnimerge, gdscale, and npi: 15510 rows
+After filtering for genetic data availability: 5688 rows
+Unique subjects: 637 
+Warning message:
+There were 2 warnings in `mutate()`.
+The first warning was:
+ℹ In argument: `timepoint = case_when(...)`.
+Caused by warning:
+! NAs introduced by coercion
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 1 remaining warning. 
+
+=== Timepoint distribution ===
+
+  0   6  12  18  24  30  36  42  48  54  60  66  72  78  84  90  96 102 108 114 
+637 610 577 547 522 381 357 197 222 162 194 174 198 172 161 106 123   4  94   1 
+120 126 132 138 144 150 156 162 168 174 180 
+ 56   9  32  19  34  18  23  16  22   7  13 
+
+=== Depression variable distribution ===
+
+GDS >= 5:
+
+   0    1 <NA> 
+2926  277 2485 
+
+GDS >= 10:
+
+   0    1 <NA> 
+3182   21 2485 
+
+=== NPI Depression ===
+
+   0    1 <NA> 
+ 687  224 4777 
+
+=== NPI Anxiety ===
+
+   0    1 <NA> 
+ 767  144 4777 
+
+=== Timepoint distribution for DX ===
+     
+       CN MCI Dementia <NA>
+  0   176 303      158    0
+  6   174 273      163    0
+  12  170 229      178    0
+  18    8 175       73  291
+  24  166 142      213    1
+  30    0   0        0  381
+  36  142 112      103    0
+  42    0   0        0  197
+  48   90  60       72    0
+  54    0   0        0  162
+  60   75  57       54    8
+  66    0   0        0  174
+  72   73  57       53   15
+  78    0   0        0  172
+  84   60  49       36   16
+  90    0   0        0  106
+  96   37  38       28   20
+  102   0   0        0    4
+  108  27  28       22   17
+  114   0   0        0    1
+  120  20  20       11    5
+  126   2   2        1    4
+  132  17   6        6    3
+  138   3   8        3    5
+  144   8   8        5   13
+  150   5   4        2    7
+  156  13   3        4    3
+  162   6   1        2    7
+  168   0   2        0   20
+  174   1   1        0    5
+  180   5   1        1    6
+
+=== DX.bl vs DX at timepoint==0 ===
+      DX
+DX.bl   CN MCI Dementia
+  CN   176   0        0
+  SMC    0   0        0
+  EMCI   0   0        0
+  LMCI   0 302        6
+  AD     0   1      152
+
+=== GDS >= 5 by timepoint ===
+     
+        0   1 <NA>
+  0   613  24    0
+  6     0   0  610
+  12  527  46    4
+  18    0   0  547
+  24  470  47    5
+  30    0   0  381
+  36  324  33    0
+  42    0   0  197
+  48  194  23    5
+  54    0   0  162
+  60  169  15   10
+  66    0   0  174
+  72  163  23   12
+  78    0   0  172
+  84  137  13   11
+  90    0   0  106
+  96   96  15   12
+  102   0   0    4
+  108  73  10   11
+  114   0   0    1
+  120  46   7    3
+  126   3   2    4
+  132  24   6    2
+  138  13   2    4
+  144  18   3   13
+  150  12   2    4
+  156  18   3    2
+  162   9   1    6
+  168   5   0   17
+  174   2   1    4
+  180  10   1    2
+
+=== GDS >= 10 by timepoint ===
+     
+        0   1 <NA>
+  0   637   0    0
+  6     0   0  610
+  12  570   3    4
+  18    0   0  547
+  24  511   6    5
+  30    0   0  381
+  36  356   1    0
+  42    0   0  197
+  48  214   3    5
+  54    0   0  162
+  60  183   1   10
+  66    0   0  174
+  72  184   2   12
+  78    0   0  172
+  84  150   0   11
+  90    0   0  106
+  96  111   0   12
+  102   0   0    4
+  108  83   0   11
+  114   0   0    1
+  120  52   1    3
+  126   5   0    4
+  132  29   1    2
+  138  14   1    4
+  144  21   0   13
+  150  13   1    4
+  156  21   0    2
+  162  10   0    6
+  168   5   0   17
+  174   3   0    4
+  180  10   1    2
+
+GDS availability by DX.bl:
+         DX.bl
+timepoint  CN SMC EMCI LMCI  AD
+      0   176   0    0  308 153
+      12  165   0    0  282 126
+      24  161   0    0  241 115
+      36  147   0    0  202   8
+      48  100   0    0  115   2
+      60   90   0    0   94   0
+      72   94   0    0   91   1
+      84   81   0    0   69   0
+      96   54   0    0   57   0
+      108  47   0    0   36   0
+      120  34   0    0   19   0
+      126   2   0    0    3   0
+      132  24   0    0    6   0
+      138   8   0    0    7   0
+      144  17   0    0    4   0
+      150   8   0    0    6   0
+      156  20   0    0    1   0
+      162   9   0    0    1   0
+      168   5   0    0    0   0
+      174   1   0    0    2   0
+      180  11   0    0    0   0
+
+=== NPI Depression by timepoint ===
+     
+        0   1 <NA>
+  0     0   0  637
+  6     0   0  610
+  12    0   0  577
+  18    0   0  547
+  24    0   0  522
+  30    0   0  381
+  36    0   0  357
+  42    0   0  197
+  48    8   4  210
+  54    0   0  162
+  60  109  36   49
+  66    0   0  174
+  72  135  56    7
+  78    0   0  172
+  84  120  36    5
+  90    0   0  106
+  96   89  30    4
+  102   0   0    4
+  108  66  20    8
+  114   0   0    1
+  120  43  12    1
+  126   4   1    4
+  132  24   8    0
+  138  11   3    5
+  144  20   5    9
+  150  11   4    3
+  156  17   5    1
+  162  10   1    5
+  168   8   0   14
+  174   2   2    3
+  180  10   1    2
+
+=== NPI Anxiety by timepoint ===
+     
+        0   1 <NA>
+  0     0   0  637
+  6     0   0  610
+  12    0   0  577
+  18    0   0  547
+  24    0   0  522
+  30    0   0  381
+  36    0   0  357
+  42    0   0  197
+  48   10   2  210
+  54    0   0  162
+  60  123  22   49
+  66    0   0  174
+  72  162  29    7
+  78    0   0  172
+  84  129  27    5
+  90    0   0  106
+  96   96  23    4
+  102   0   0    4
+  108  73  13    8
+  114   0   0    1
+  120  46   9    1
+  126   5   0    4
+  132  28   4    0
+  138  11   3    5
+  144  20   5    9
+  150  13   2    3
+  156  21   1    1
+  162   9   2    5
+  168   7   1   14
+  174   4   0    3
+  180  10   1    2
+
+NPI_DPR availability by DX.bl:
+         DX.bl
+timepoint CN SMC EMCI LMCI AD
+      48   3   0    0    9  0
+      60  68   0    0   77  0
+      72  92   0    0   98  1
+      84  81   0    0   75  0
+      96  56   0    0   63  0
+      108 46   0    0   40  0
+      120 34   0    0   21  0
+      126  2   0    0    3  0
+      132 24   0    0    8  0
+      138  8   0    0    6  0
+      144 18   0    0    7  0
+      150  9   0    0    6  0
+      156 20   0    0    2  0
+      162  9   0    0    2  0
+      168  7   0    0    1  0
+      174  2   0    0    2  0
+      180 11   0    0    0  0
+
+=== Summary Statistics ===
+
+GDTOTAL summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+  0.000   0.000   1.000   1.713   2.000  14.000    2485 
+
+Missing data summary:
+# A tibble: 21 × 3
+   variable n_missing pct_missing
+   <chr>        <int>       <dbl>
+ 1 NPID          4777        84.0
+ 2 NPIE          4777        84.0
+ 3 NPI_DPR       4777        84.0
+ 4 NPI_ANX       4777        84.0
+ 5 GDTOTAL       2485        43.7
+ 6 GDS5          2485        43.7
+ 7 GDS10         2485        43.7
+ 8 DX            1643        28.9
+ 9 RID              0         0  
+10 COLPROT          0         0  
+# ℹ 11 more rows
+
+=== Protocol distribution ===
+ORIGPROT:
+
+ ADNI1 ADNIGO  ADNI2  ADNI3 
+  5688      0      0      0 
+
+COLPROT:
+
+ ADNI1 ADNIGO  ADNI2  ADNI3 
+  3957    330   1209    192 
+
+=== Diagnosis distribution ===
+
+      CN      MCI Dementia     <NA> 
+    1278     1579     1188     1643 
+
+=== Demographics ===
+Age: Mean = 75.2 SD = 6.3 
+Gender:
+
+Female   Male 
+  2225   3463 
+Education: Mean = 15.8 SD = 2.9 
+APOE4:
+
+   0    1    2 
+3031 2116  541 
+
+
+NPI_DPR_EVER distribution:
+
+  0   1 
+113 110 
+
+DX_DEMENTIA_EVER distribution:
+      
+         0   1
+  CN   156  20
+  SMC    0   0
+  EMCI   0   0
+  LMCI 136 172
+  AD     1 152
+Output files saved in: temp 
+gds5_y1.csv: Year 1 (12-month) GDS >= 5 phenotype
+gds5_y2.csv: Year 2 (24-month) GDS >= 5 phenotype
+npi_dpr_y6.csv: Year 6 (72-month) NPI Depression phenotype
+npi_anx_y6.csv: Year 6 (72-month) NPI Anxiety phenotype
+npi_dpr_ever.csv: NPI Depression EVER phenotype with timepoint of censoring (first occurrence or last follow-up)
+npi_anx_ever.csv: NPI Anxiety EVER phenotype with timepoint of censoring (first occurrence or last follow-up)
+dx_dementia_ever.csv: DX Dementia EVER phenotype with timepoint of censoring (first occurrence or last follow-up)

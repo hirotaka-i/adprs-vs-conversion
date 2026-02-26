@@ -1,0 +1,162 @@
+$ bash code/03_qc_genotype_pca.sh 
+========================================================================
+Step 3: Genotype QC and PCA for ADNI1
+========================================================================
+
+Input: /data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr
+Working directory: temp/step3_working
+Output prefix: temp/adni1_qc_final
+PC output: temp/adni1_pcs.eigenvec
+
+Initial dataset:
+PLINK v2.00a6LM 64-bit Intel (17 Jun 2024)     www.cog-genomics.org/plink/2.0/
+(C) 2005-2024 Shaun Purcell, Christopher Chang   GNU General Public License v3
+Logging to temp/step3_working/initial_stats.log.
+Options in effect:
+  --bfile /data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr
+  --freq
+  --out temp/step3_working/initial_stats
+
+Start time: Thu Feb 26 14:17:31 2026
+773447 MiB RAM detected, ~642351 available; reserving 386723 MiB for main
+workspace.
+Using up to 2 compute threads.
+637 samples (0 females, 0 males, 637 ambiguous; 637 founders) loaded from
+/data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr.fam.
+8965002 variants loaded from
+/data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr.bim.
+Note: No phenotype data present.
+Calculating allele frequencies... done.
+--freq: Allele frequencies (founders only) written to
+temp/step3_working/initial_stats.afreq .
+End time: Thu Feb 26 14:17:34 2026
+  Samples: 637
+  SNPs: 8965002
+
+========================================================================
+Step 1: Filter to autosomes (chr 1-22) and apply HWE filter (p > 1e-6)
+========================================================================
+PLINK v2.00a6LM 64-bit Intel (17 Jun 2024)     www.cog-genomics.org/plink/2.0/
+(C) 2005-2024 Shaun Purcell, Christopher Chang   GNU General Public License v3
+Logging to temp/step3_working/01_autosome_hwe.log.
+Options in effect:
+  --bfile /data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr
+  --chr 1-22
+  --hwe 1e-6
+  --make-bed
+  --out temp/step3_working/01_autosome_hwe
+
+Start time: Thu Feb 26 14:17:34 2026
+773447 MiB RAM detected, ~642336 available; reserving 386723 MiB for main
+workspace.
+Using up to 2 compute threads.
+637 samples (0 females, 0 males, 637 ambiguous; 637 founders) loaded from
+/data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr.fam.
+8965002 variants loaded from
+/data/iwakih2/adni1_impute_prep/temp/imputed_qc/topmed.r2_0p8.maf_0p005.geno0p1.rmdup.allchr.bim.
+Note: No phenotype data present.
+Calculating allele frequencies... done.
+--hwe: 398 variants removed due to Hardy-Weinberg exact test (founders only).
+8964604 variants remaining after main filters.
+Writing temp/step3_working/01_autosome_hwe.fam ... done.
+Writing temp/step3_working/01_autosome_hwe.bim ... done.
+Writing temp/step3_working/01_autosome_hwe.bed ... done.
+End time: Thu Feb 26 14:17:37 2026
+SNPs after filtering: 8964604
+
+========================================================================
+Step 2: LD pruning (--indep-pairwise 50 5 0.2)
+========================================================================
+PLINK v2.00a6LM 64-bit Intel (17 Jun 2024)     www.cog-genomics.org/plink/2.0/
+(C) 2005-2024 Shaun Purcell, Christopher Chang   GNU General Public License v3
+Logging to temp/step3_working/02_ld_prune.log.
+Options in effect:
+  --bfile temp/step3_working/01_autosome_hwe
+  --indep-pairwise 50 5 0.2
+  --out temp/step3_working/02_ld_prune
+
+Start time: Thu Feb 26 14:17:37 2026
+773447 MiB RAM detected, ~642322 available; reserving 386723 MiB for main
+workspace.
+Using up to 2 compute threads.
+637 samples (0 females, 0 males, 637 ambiguous; 637 founders) loaded from
+temp/step3_working/01_autosome_hwe.fam.
+8964604 variants loaded from temp/step3_working/01_autosome_hwe.bim.
+Note: No phenotype data present.
+Calculating allele frequencies... done.
+--indep-pairwise (2 compute threads): 7011295/8964604 variants removed.
+Variant lists written to temp/step3_working/02_ld_prune.prune.in and
+temp/step3_working/02_ld_prune.prune.out .
+End time: Thu Feb 26 14:17:46 2026
+LD-pruned SNPs: 1953309
+
+========================================================================
+Step 3: Calculate principal components (PC1-10)
+========================================================================
+PLINK v2.00a6LM 64-bit Intel (17 Jun 2024)     www.cog-genomics.org/plink/2.0/
+(C) 2005-2024 Shaun Purcell, Christopher Chang   GNU General Public License v3
+Logging to temp/step3_working/03_pca.log.
+Options in effect:
+  --bfile temp/step3_working/01_autosome_hwe
+  --extract temp/step3_working/02_ld_prune.prune.in
+  --out temp/step3_working/03_pca
+  --pca 10
+
+Start time: Thu Feb 26 14:17:46 2026
+773447 MiB RAM detected, ~642286 available; reserving 386723 MiB for main
+workspace.
+Using up to 2 compute threads.
+637 samples (0 females, 0 males, 637 ambiguous; 637 founders) loaded from
+temp/step3_working/01_autosome_hwe.fam.
+8964604 variants loaded from temp/step3_working/01_autosome_hwe.bim.
+Note: No phenotype data present.
+--extract: 1953309 variants remaining.
+Calculating allele frequencies... done.
+1953309 variants remaining after main filters.
+Constructing GRM: done.
+Correcting for missingness... done.
+Extracting eigenvalues and eigenvectors... done.
+--pca: Eigenvectors written to temp/step3_working/03_pca.eigenvec , and
+eigenvalues written to temp/step3_working/03_pca.eigenval .
+End time: Thu Feb 26 14:19:00 2026
+PCA complete. Output files:
+  Eigenvalues: temp/step3_working/03_pca.eigenval
+  Eigenvectors: temp/step3_working/03_pca.eigenvec
+
+========================================================================
+Step 4: Create final QC'd genotype files
+========================================================================
+Final QC'd genotype files:
+  temp/adni1_qc_final.bed
+  temp/adni1_qc_final.bim
+  temp/adni1_qc_final.fam
+
+PC file:
+  temp/adni1_pcs.eigenvec
+
+========================================================================
+SUMMARY
+========================================================================
+Final dataset:
+  Samples: 637
+  SNPs: 8964604
+  PCs calculated: 10
+
+SNPs removed:
+  Non-autosomal + HWE: 398
+
+PC variance explained:
+     1  3.19358
+     2  1.21306
+     3  1.20831
+     4  1.20557
+     5  1.19625
+     6  1.18304
+     7  1.17928
+     8  1.17797
+     9  1.1738
+    10  1.17248
+
+========================================================================
+QC and PCA COMPLETE!
+========================================================================

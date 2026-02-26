@@ -1,0 +1,33 @@
+$ python code/05_rename_variant_id.py 
+Checking for unique variant IDs in the BIM file...
+All variant IDs in the BIM file are unique.
+
+Checking for unique CHR BP combinations in the BIM file...
+Warning: There are duplicate CHR BP combinations in the BIM file.
+7202         1:4209578
+7203         1:4209578
+9345         1:4592967
+9346         1:4592967
+35974       1:13545262
+              ...     
+8939943    22:44940090
+8947907    22:47177732
+8947908    22:47177732
+8954925    22:48722676
+8954926    22:48722676
+Name: CHR_BP, Length: 3524, dtype: object
+
+Merging GWAS summary statistics with BIM file to create variant IDs...
+Initial number of variants in GWAS summary statistics: 2,957,916
+Number of variants in BIM file: 8,964,604
+
+Merging GWAS summary statistics with BIM file on CHR and BP only (ignoring A1 and A2 for now)...
+Merged dataset on CHR and BP has 2,607,637 variants.
+
+Checking allele matches for merged dataset on CHR and BP (A1 and A2 exact match or inverse match)...
+Merged dataset after dropping unmatched alleles has 2,606,172 variants.
+
+Checking for duplicates in the merged dataset on CHR and BP...
+All CHR BP combinations in the merged dataset on CHR and BP are unique.
+
+Saved merged dataset with variant IDs to temp/base_gwas.txt.gz

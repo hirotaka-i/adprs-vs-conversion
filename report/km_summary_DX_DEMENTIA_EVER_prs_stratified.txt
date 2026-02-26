@@ -1,0 +1,38 @@
+Kaplan-Meier Analysis Summary: Anxiety Risk by PRS (Stratified by DX.bl)
+======================================================================
+
+Total sample size: 637
+PRS median split: -0.003978
+
+Sample sizes by baseline diagnosis and PRS group:
+DX_DEMENTIA_EVER    0    1  Total
+DX.bl PRS_group                  
+AD    High PRS      0   72     72
+      Low PRS       1   80     81
+CN    High PRS     86   10     96
+      Low PRS      70   10     80
+LMCI  High PRS     57   94    151
+      Low PRS      79   78    157
+Total             293  344    637
+
+Overall Log-rank test (PRS groups, all diagnoses):
+  Test statistic: 0.1340
+  P-value: 0.7143
+
+Stratified Log-rank tests:
+
+  CN:
+    n(Low/High): 80/96
+    P-value: 0.8280
+
+  LMCI:
+    n(Low/High): 157/151
+    P-value: 0.0260
+
+  AD:
+    n(Low/High): 81/72
+    P-value: 0.3458
+
+Multivariate log-rank test:
+  Test statistic: 683.3840
+  P-value: 0.0000

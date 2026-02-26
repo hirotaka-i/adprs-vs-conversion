@@ -1,0 +1,110 @@
+
+
+
+$ python code/02_qc_gwas_sumstats.py 
+================================================================================
+QC for Lake GWAS Summary Statistics
+================================================================================
+
+Reading summary statistics...
+Initial number of SNPs: 7,525,138
+
+Selecting relevant columns...
+Columns selected: ['MarkerName', 'CHR', 'BP', 'A1', 'A2', 'F1', 'BETA', 'P', 'N', 'Q']
+
+Removing SNPs with missing values...
+Removed 32,496 SNPs with missing values
+Remaining SNPs: 7,492,642
+
+Keeping only standard chromosomes (chr1-chr22, chrX, chrY)...
+Removed 659 SNPs on non-standard chromosomes
+Remaining SNPs: 7,491,983
+
+Filtering by Q < 80...
+Removed 0 SNPs with Q >= 80 (quality control score)
+Remaining SNPs: 7,491,983
+
+Filtering by MAF > 0.01...
+Removed 4,015,385 SNPs with MAF <= 0.01
+Remaining SNPs: 3,476,598
+
+Removing strand-ambiguous SNPs (A/T and G/C)...
+Removed 518,682 ambiguous SNPs
+Remaining SNPs: 2,957,916
+
+Checking P-value range...
+Removed 0 SNPs with invalid P-values
+Remaining SNPs: 2,957,916
+Calculating SE (standard error)...
+
+Checking for extreme BETA values (|BETA| < 10)...
+Removed 0 SNPs with extreme BETA values
+Remaining SNPs: 2,957,916
+
+Removing duplicate MarkerNames...
+Removed 0 duplicate SNPs
+Remaining SNPs: 2,957,916
+
+Removing duplicate positions (CHR:BP)...
+Removed 0 SNPs with duplicate positions
+Remaining SNPs: 2,957,916
+
+Preparing final output...
+
+================================================================================
+SUMMARY STATISTICS
+================================================================================
+Final number of SNPs: 2,957,916
+
+BETA statistics:
+  Mean: 0.001611
+  Median: 0.000700
+  SD: 0.023218
+  Min: -0.411200
+  Max: 1.026600
+
+P-value statistics:
+  Min: 8.82e-47
+  Max: 1.00e+00
+  SNPs with P < 5e-8: 1,156
+
+MAF statistics:
+  Mean: 0.1098
+  Min: 0.0100
+  Max: 0.5000
+
+Chromosome distribution:
+  Chr 1: 227,023
+  Chr 10: 153,718
+  Chr 11: 146,107
+  Chr 12: 142,499
+  Chr 13: 110,771
+  Chr 14: 97,115
+  Chr 15: 83,413
+  Chr 16: 87,418
+  Chr 17: 78,031
+  Chr 18: 85,996
+  Chr 19: 66,332
+  Chr 2: 245,234
+  Chr 20: 68,655
+  Chr 21: 41,028
+  Chr 22: 40,303
+  Chr 3: 211,867
+  Chr 4: 218,240
+  Chr 5: 191,280
+  Chr 6: 201,167
+  Chr 7: 173,659
+  Chr 8: 161,458
+  Chr 9: 126,602
+
+Saving QC'd summary statistics to: temp/Lake_gwas_qc.txt.gz
+
+================================================================================
+QC COMPLETE!
+================================================================================
+
+Output file: temp/Lake_gwas_qc.txt.gz
+Number of SNPs: 2,957,916
+
+Column names in output:
+['SNP', 'CHR', 'BP', 'A1', 'A2', 'BETA', 'SE', 'P', 'MAF', 'A1_FREQ']

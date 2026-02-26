@@ -1,0 +1,455 @@
+$ bash code/cv_grid_search.sh temp/dx_dementia_ever.pheno
+========================================================================
+PRSice 5-Fold Cross-Validation Grid Search
+========================================================================
+Phenotype file: temp/dx_dementia_ever.pheno
+Outcome: dx_dementia_ever
+CV directory: temp/cv5/dx_dementia_ever
+
+========================================================================
+Step 1: Creating 5 stratified folds
+========================================================================
+── Attaching core tidyverse packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: lattice
+
+Attaching package: ‘caret’
+
+The following object is masked from ‘package:purrr’:
+
+    lift
+
+========================================
+Creating 5 Stratified Folds
+========================================
+
+Reading phenotype file: temp/dx_dementia_ever.pheno 
+Samples: 637 
+Columns: FID, IID, PHENO, AGE, PTGENDER, APOE4, PTEDUCAT, DX_MCI, DX_AD, timepoint_censored, PC1, PC2, PC3, PC4, PC5, PC6, PC7, PC8, PC9, PC10 
+
+Stratification summary:
+
+0_0_0_0_Q1 0_0_0_0_Q2 0_0_0_0_Q3 0_0_0_0_Q4 0_1_0_0_Q1 0_1_0_0_Q2 0_1_0_0_Q3 
+        27         33         33         23         37         52         43 
+0_1_0_0_Q4 0_1_0_1_Q4 1_0_0_0_Q1 1_0_0_0_Q2 1_0_0_0_Q3 1_0_0_0_Q4 1_0_0_1_Q1 
+        44          1         25         21         14         12         21 
+1_0_0_1_Q2 1_0_0_1_Q3 1_0_0_1_Q4 1_1_0_0_Q1 1_1_0_0_Q2 1_1_0_0_Q3 1_1_0_0_Q4 
+        16         15         18         29         26         32         33 
+1_1_0_1_Q1 1_1_0_1_Q2 1_1_0_1_Q3 1_1_0_1_Q4 
+        23         13         18         28 
+
+Fold distribution:
+
+  1   2   3   4   5 
+130 128 125 126 128 
+
+Phenotype distribution by fold:
+   
+     0  1
+  1 60 70
+  2 60 68
+  3 56 69
+  4 58 68
+  5 59 69
+
+Sex distribution by fold:
+   
+     0  1
+  1 53 77
+  2 50 78
+  3 50 75
+  4 51 75
+  5 54 74
+
+Diagnosis distribution by fold (MCI):
+   
+      0
+  1 130
+  2 128
+  3 125
+  4 126
+  5 128
+
+Diagnosis distribution by fold (AD):
+   
+     0  1
+  1 98 32
+  2 99 29
+  3 93 32
+  4 96 30
+  5 98 30
+
+Age quartile distribution by fold:
+   
+    Q1 Q2 Q3 Q4
+  1 34 32 33 31
+  2 33 33 32 30
+  3 32 31 29 33
+  4 32 32 29 33
+  5 31 33 32 32
+
+Age quartile distribution by fold:
+Fold assignments saved to: temp/cv5/dx_dementia_ever/folds/fold_assignments.csv 
+
+Fold 1: 507 train, 130 test
+Fold 2: 509 train, 128 test
+Fold 3: 512 train, 125 test
+Fold 4: 511 train, 126 test
+Fold 5: 509 train, 128 test
+
+========================================
+Fold Creation Complete!
+========================================
+Output directory: temp/cv5/dx_dementia_ever/folds 
+Files created:
+  - fold_assignments.csv
+  - train_fold_1.keep ... train_fold_5.keep
+  - test_fold_1.keep ... test_fold_5.keep
+Folds created successfully
+
+========================================================================
+Step 2-3: Training phase (hyperparameter tuning)
+========================================================================
+========================================================================
+Training Phase: Grid Search
+========================================================================
+Phenotype: temp/dx_dementia_ever.pheno
+CV directory: temp/cv5/dx_dementia_ever
+
+
+[1/25] Running fold 1, r²=0.01
+Output: temp/cv5/dx_dementia_ever/training/fold_1_r2_0_01
+Completed fold 1, r²=0.01
+
+[2/25] Running fold 1, r²=0.05
+Output: temp/cv5/dx_dementia_ever/training/fold_1_r2_0_05
+Completed fold 1, r²=0.05
+
+[3/25] Running fold 1, r²=0.1
+Output: temp/cv5/dx_dementia_ever/training/fold_1_r2_0_1
+Completed fold 1, r²=0.1
+
+[4/25] Running fold 1, r²=0.2
+Output: temp/cv5/dx_dementia_ever/training/fold_1_r2_0_2
+Completed fold 1, r²=0.2
+
+[5/25] Running fold 1, r²=0.5
+Output: temp/cv5/dx_dementia_ever/training/fold_1_r2_0_5
+Completed fold 1, r²=0.5
+
+[6/25] Running fold 2, r²=0.01
+Output: temp/cv5/dx_dementia_ever/training/fold_2_r2_0_01
+Completed fold 2, r²=0.01
+
+[7/25] Running fold 2, r²=0.05
+Output: temp/cv5/dx_dementia_ever/training/fold_2_r2_0_05
+Completed fold 2, r²=0.05
+
+[8/25] Running fold 2, r²=0.1
+Output: temp/cv5/dx_dementia_ever/training/fold_2_r2_0_1
+Completed fold 2, r²=0.1
+
+[9/25] Running fold 2, r²=0.2
+Output: temp/cv5/dx_dementia_ever/training/fold_2_r2_0_2
+Completed fold 2, r²=0.2
+
+[10/25] Running fold 2, r²=0.5
+Output: temp/cv5/dx_dementia_ever/training/fold_2_r2_0_5
+Completed fold 2, r²=0.5
+
+[11/25] Running fold 3, r²=0.01
+Output: temp/cv5/dx_dementia_ever/training/fold_3_r2_0_01
+Completed fold 3, r²=0.01
+
+[12/25] Running fold 3, r²=0.05
+Output: temp/cv5/dx_dementia_ever/training/fold_3_r2_0_05
+Completed fold 3, r²=0.05
+
+[13/25] Running fold 3, r²=0.1
+Output: temp/cv5/dx_dementia_ever/training/fold_3_r2_0_1
+Completed fold 3, r²=0.1
+
+[14/25] Running fold 3, r²=0.2
+Output: temp/cv5/dx_dementia_ever/training/fold_3_r2_0_2
+Completed fold 3, r²=0.2
+
+[15/25] Running fold 3, r²=0.5
+Output: temp/cv5/dx_dementia_ever/training/fold_3_r2_0_5
+Completed fold 3, r²=0.5
+
+[16/25] Running fold 4, r²=0.01
+Output: temp/cv5/dx_dementia_ever/training/fold_4_r2_0_01
+Completed fold 4, r²=0.01
+
+[17/25] Running fold 4, r²=0.05
+Output: temp/cv5/dx_dementia_ever/training/fold_4_r2_0_05
+Completed fold 4, r²=0.05
+
+[18/25] Running fold 4, r²=0.1
+Output: temp/cv5/dx_dementia_ever/training/fold_4_r2_0_1
+Completed fold 4, r²=0.1
+
+[19/25] Running fold 4, r²=0.2
+Output: temp/cv5/dx_dementia_ever/training/fold_4_r2_0_2
+Completed fold 4, r²=0.2
+
+[20/25] Running fold 4, r²=0.5
+Output: temp/cv5/dx_dementia_ever/training/fold_4_r2_0_5
+Completed fold 4, r²=0.5
+
+[21/25] Running fold 5, r²=0.01
+Output: temp/cv5/dx_dementia_ever/training/fold_5_r2_0_01
+Completed fold 5, r²=0.01
+
+[22/25] Running fold 5, r²=0.05
+Output: temp/cv5/dx_dementia_ever/training/fold_5_r2_0_05
+Completed fold 5, r²=0.05
+
+[23/25] Running fold 5, r²=0.1
+Output: temp/cv5/dx_dementia_ever/training/fold_5_r2_0_1
+Completed fold 5, r²=0.1
+
+[24/25] Running fold 5, r²=0.2
+Output: temp/cv5/dx_dementia_ever/training/fold_5_r2_0_2
+Completed fold 5, r²=0.2
+
+[25/25] Running fold 5, r²=0.5
+Output: temp/cv5/dx_dementia_ever/training/fold_5_r2_0_5
+Completed fold 5, r²=0.5
+
+========================================================================
+Training Phase Complete!
+========================================================================
+Total runs: 25
+Results saved to: temp/cv5/dx_dementia_ever/training/
+
+========================================================================
+Selecting Best Parameters Per Fold
+========================================================================
+Processing fold 1...
+Fold 1: best r²=0.05, p=0.001, R²=0.0138925
+Processing fold 2...
+Fold 2: best r²=0.05, p=0.001, R²=0.0100443
+Processing fold 3...
+Fold 3: best r²=0.01, p=0.005, R²=0.00881903
+Processing fold 4...
+Fold 4: best r²=0.05, p=0.005, R²=0.0177669
+Processing fold 5...
+Fold 5: best r²=0.05, p=0.001, R²=0.0117969
+
+Best parameters saved to: temp/cv5/dx_dementia_ever/training/best_params_per_fold.csv
+fold,best_r2,best_p,best_R2,best_P
+1,0.05,0.001,0.0138925,0.00480003
+2,0.05,0.001,0.0100443,0.0167716
+3,0.01,0.005,0.00881903,0.0222287
+4,0.05,0.005,0.0177669,0.00163351
+5,0.05,0.001,0.0117969,0.0100903
+
+Training phase completed successfully
+
+========================================================================
+Step 4: Test phase (held-out evaluation)
+========================================================================
+========================================================================
+Test Phase: Held-Out Evaluation
+========================================================================
+
+========================================================================
+Testing Fold 1
+========================================================================
+Best parameters from training: r²=0.05, p=0.001
+Test results: R²=0.00310861, P=0.494558, SNPs=135127
+
+========================================================================
+Testing Fold 2
+========================================================================
+Best parameters from training: r²=0.05, p=0.001
+Test results: R²=0.000983455, P=0.693441, SNPs=134869
+
+========================================================================
+Testing Fold 3
+========================================================================
+Best parameters from training: r²=0.01, p=0.005
+Test results: R²=0.00272041, P=0.545906, SNPs=70713
+
+========================================================================
+Testing Fold 4
+========================================================================
+Best parameters from training: r²=0.05, p=0.005
+Test results: R²=0.0118328, P=0.17994, SNPs=135776
+
+========================================================================
+Testing Fold 5
+========================================================================
+Best parameters from training: r²=0.05, p=0.001
+Test results: R²=0.00298944, P=0.487809, SNPs=135316
+
+========================================================================
+Test Phase Complete!
+========================================================================
+Results saved to: temp/cv5/dx_dementia_ever/testing/test_results.csv
+
+fold,test_r2,test_p,test_R2,test_P,test_AUC,num_snp
+1,0.05,0.001,0.00310861,0.494558,NA,135127
+2,0.05,0.001,0.000983455,0.693441,NA,134869
+3,0.01,0.005,0.00272041,0.545906,NA,70713
+4,0.05,0.005,0.0118328,0.17994,NA,135776
+5,0.05,0.001,0.00298944,0.487809,NA,135316
+
+Test phase completed successfully
+
+========================================================================
+Step 5: Summarizing CV results
+========================================================================
+── Attaching core tidyverse packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Type 'citation("pROC")' for a citation.
+
+Attaching package: ‘pROC’
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+Loading required package: metadat
+Loading 'meta' package (version 8.2-1).
+Type 'help(meta)' for a brief overview.
+
+Attaching package: ‘meta’
+
+The following object is masked from ‘package:pROC’:
+
+    ci
+
+temp/cv5/dx_dementia_ever========================================
+Summarizing CV Results
+========================================
+
+Loading training results...
+Loading test results...
+Loaded 275 training results across 5 folds
+Loaded 5 test results
+
+========================================
+Test Performance Summary
+========================================
+
+Mean test R² = 0.0043 ± 0.0019 (SE)
+95% CI: [0.0006, 0.0081]
+Range: [0.0010, 0.0118]
+
+Geometric mean P-value = 4.40e-01
+Median P-value = 4.95e-01
+Significant folds (P < 0.05): 0 / 5
+
+========================================
+Performance by Parameter Combination
+========================================
+
+# A tibble: 3 × 10
+  clump_r2 p_threshold mean_R2_test se_R2_test mean_P_test mean_num_snp
+     <dbl>       <dbl>        <dbl>      <dbl>       <dbl>        <dbl>
+1     0.05       0.005      0.0118   NA              0.180       135776
+2     0.01       0.005      0.00272  NA              0.546        70713
+3     0.05       0.001      0.00236   0.000689       0.551       135104
+# ℹ 4 more variables: n_folds_selected <int>, mean_R2_train <dbl>,
+#   se_R2_train <dbl>, mean_P_train <dbl>
+
+========================================
+Parameter Recommendations
+========================================
+
+MODAL RECOMMENDATION (most frequently selected):
+  clump-r2 = 0.05
+  p-threshold = 0.001
+  Selected in 3 / 5 folds
+  Test R² = 0.0024 ± 0.0007
+
+BEST AVERAGE RECOMMENDATION (highest mean test R²):
+  clump-r2 = 0.05
+  p-threshold = 0.005
+  Mean test R² = 0.0118 ± NA
+  Selected in 1 / 5 folds
+
+
+========================================
+Generating Visualization Figures
+========================================
+
+Creating Figure 1: Forest plot...
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  Figure 1 saved: figure1_forest_plot.png
+  Meta-analysis OR = 1.098 (95% CI: 0.870-1.385), P = 0.4311
+
+Creating Figure 2: Pooled ROC curve...
+  Figure 2 saved: figure2_roc_curve.png
+  Pooled AUC = 0.500 (95% CI: 0.455-0.545)
+
+Creating Figure 3: ROC curves by fold...
+  Fold 1: AUC = 0.497
+  Fold 2: AUC = 0.541
+  Fold 3: AUC = 0.523
+  Fold 4: AUC = 0.485
+  Fold 5: AUC = 0.465
+  Figure 3 saved: figure3_roc_by_fold.png
+  Mean AUC = 0.502 ± 0.013 (SE)
+
+Creating Figure 4: Quantile analysis...
+  Figure 4 saved: figure4_quantile_analysis.png
+
+  Prevalence by quantile:
+# A tibble: 4 × 7
+  quantile     n n_cases prevalence     se ci_lower ci_upper
+  <fct>    <int>   <int>      <dbl>  <dbl>    <dbl>    <dbl>
+1 Q1         161      85      0.528 0.0393    0.451    0.605
+2 Q2         158      86      0.544 0.0396    0.467    0.622
+3 Q3         158      84      0.532 0.0397    0.454    0.609
+4 Q4         160      89      0.556 0.0393    0.479    0.633
+
+  Adjusted coefficients:
+           quantile      beta        se         p   ci_lower  ci_upper       OR
+                 Q1 0.0000000 0.0000000 1.0000000  0.0000000 0.0000000 1.000000
+quantileQ2       Q2 0.2253432 0.2833941 0.4265214 -0.3301092 0.7807955 1.252753
+quantileQ3       Q3 0.3996597 0.2785697 0.1513770 -0.1463369 0.9456562 1.491317
+quantileQ4       Q4 0.3841350 0.2858209 0.1789578 -0.1760740 0.9443440 1.468344
+            OR_lower OR_upper
+           1.0000000 1.000000
+quantileQ2 0.7188452 2.183208
+quantileQ3 0.8638666 2.574502
+quantileQ4 0.8385559 2.571126
+Warning message:
+In arrows(1:4, coef_data$ci_lower, 1:4, coef_data$ci_upper, angle = 90,  :
+  zero-length arrow is of indeterminate angle and so skipped
+
+========================================
+Summary Complete!
+========================================
+Files saved to: temp/cv5/dx_dementia_ever/results 
+  - cv_summary.txt
+  - recommended_params.txt
+  - cv_results_aggregated.csv
+  - cv_results_test.csv
+  - cv_results_full.csv
+
+Figures:
+  - figure1_forest_plot.png
+  - figure2_roc_curve.png
+  - figure3_auc_by_fold.png
+  - figure4_quantile_boxplot.png

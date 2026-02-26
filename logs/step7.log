@@ -1,0 +1,112 @@
+$ python code/07_km_curves_.py 
+Loading PRS data...
+PRS data shape: (637, 4)
+PRS columns: ['FID', 'IID', 'In_Regression', 'PRS']
+
+Loading phenotype data...
+Phenotype data shape: (637, 9)
+Phenotype columns: ['IID', 'timepoint_censored', 'DX_DEMENTIA_EVER', 'AGE', 'PTGENDER', 'APOE4', 'PTEDUCAT', 'SITE', 'DX.bl']
+
+Merging datasets...
+Merged data shape: (637, 10)
+
+Missing values:
+timepoint_censored    0
+DX_DEMENTIA_EVER      0
+PRS                   0
+DX.bl                 0
+dtype: int64
+Data shape after removing missing values: (637, 10)
+
+Baseline diagnosis distribution:
+DX.bl
+LMCI    308
+CN      176
+AD      153
+Name: count, dtype: int64
+
+PRS median: -0.003978
+PRS range: [-0.005021, -0.002973]
+
+Strata distribution:
+Strata
+AD - High PRS       72
+AD - Low PRS        81
+CN - High PRS       96
+CN - Low PRS        80
+LMCI - High PRS    151
+LMCI - Low PRS     157
+Name: count, dtype: int64
+
+Event status by DX.bl and PRS group:
+DX_DEMENTIA_EVER    0    1  Total
+DX.bl PRS_group                  
+AD    High PRS      0   72     72
+      Low PRS       1   80     81
+CN    High PRS     86   10     96
+      Low PRS      70   10     80
+LMCI  High PRS     57   94    151
+      Low PRS      79   78    157
+Total             293  344    637
+
+Creating combined KM plot...
+Combined KM curve saved to: report/km_curve_DX_DEMENTIA_EVER_prs_stratified.png
+
+Creating separate KM plots by diagnosis...
+Separate KM curves saved to: report/km_curve_DX_DEMENTIA_EVER_prs_by_diagnosis.png
+
+======================================================================
+STATISTICAL TESTS
+======================================================================
+
+1. Overall Log-Rank Test (PRS groups, all diagnoses combined):
+----------------------------------------------------------------------
+<lifelines.StatisticalResult: logrank_test>
+               t_0 = -1
+ null_distribution = chi squared
+degrees_of_freedom = 1
+         test_name = logrank_test
+
+---
+ test_statistic    p  -log2(p)
+           0.13 0.71      0.49
+
+2. Log-Rank Tests Stratified by Baseline Diagnosis:
+----------------------------------------------------------------------
+
+CN:
+  Low PRS:  n=80, events=10
+  High PRS: n=96, events=10
+  Test statistic: 0.0472
+  P-value: 0.8280
+  Significant (α=0.05): No
+
+LMCI:
+  Low PRS:  n=157, events=78
+  High PRS: n=151, events=94
+  Test statistic: 4.9582
+  P-value: 0.0260
+  Significant (α=0.05): Yes
+
+AD:
+  Low PRS:  n=81, events=80
+  High PRS: n=72, events=72
+  Test statistic: 0.8889
+  P-value: 0.3458
+  Significant (α=0.05): No
+
+3. Multivariate Log-Rank Test (all strata):
+----------------------------------------------------------------------
+<lifelines.StatisticalResult: multivariate_logrank_test>
+               t_0 = -1
+ null_distribution = chi squared
+degrees_of_freedom = 5
+         test_name = multivariate_logrank_test
+
+---
+ test_statistic      p  -log2(p)
+         683.38 <0.005    480.74
+
+Summary statistics saved to: report/km_summary_DX_DEMENTIA_EVER_prs_stratified.txt
+
+Analysis complete!

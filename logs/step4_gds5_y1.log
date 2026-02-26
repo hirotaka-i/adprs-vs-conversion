@@ -1,0 +1,66 @@
+$ Rscript code/04_prepare_prsice_phenotype.R "GDS5" temp/gds5_y1.csv
+── Attaching core tidyverse packages ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+===========================================
+Step 4: Prepare PRSice-2 Phenotype File
+===========================================
+
+Input file: temp/gds5_y1.csv 
+Output file: temp/gds5_y1.pheno 
+Outcome variable: GDS5 
+
+Reading phenotype file...
+Samples: 573 
+Columns: IID, GDS5, AGE, PTGENDER, APOE4, PTEDUCAT, SITE, DX.bl 
+
+Reading PC file...
+PC file: 637 samples
+
+Merging phenotype with PCs...
+After merging: 573 samples
+
+Converting categorical variables...
+Gender distribution (0=Female, 1=Male):
+
+  0   1 
+232 341 
+
+Baseline diagnosis distribution:
+
+  AD   CN LMCI 
+ 126  165  282 
+
+Note: SITE variable not included (too many categories)
+
+Final dimensions: 573 samples x 19 variables
+Columns: FID, IID, PHENO, AGE, PTGENDER, APOE4, PTEDUCAT, DX_MCI, DX_AD, PC1, PC2, PC3, PC4, PC5, PC6, PC7, PC8, PC9, PC10 
+
+Missing data summary:
+No missing data
+
+Outcome (PHENO) distribution:
+
+  0   1 
+527  46 
+
+Saving output file...
+
+===========================================
+COMPLETE!
+===========================================
+Output file: temp/gds5_y1.pheno 
+Samples: 573 
+
+For PRSice-2, use:
+  --pheno temp/gds5_y1.pheno 
+  --pheno-col PHENO
+  --cov-col AGE,PTGENDER,APOE4,PTEDUCAT,DX_MCI,DX_AD,PC1-PC4
+===========================================
